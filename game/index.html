@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Lanterns — a card duel by lantern light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="sky" aria-hidden="true"></div>
+
+  <section id="title-screen" class="screen">
+    <div class="lantern-row" aria-hidden="true"><span>◆</span><span>●</span><span>▲</span></div>
+    <h1>NINE<br>LANTERNS</h1>
+    <p class="tagline">A card duel against the Keeper of the last lighthouse.<br>
+    Outplay her hand, keep your glow, and light all nine lanterns.</p>
+    <div class="rules-card">
+      <p><b class="ember">◆ Ember</b> melts <b class="thorn">▲ Thorn</b> ·
+         <b class="thorn">▲ Thorn</b> drinks <b class="tide">● Tide</b> ·
+         <b class="tide">● Tide</b> douses <b class="ember">◆ Ember</b></p>
+      <p>The stronger suit counts <b>+3</b>. Replay the suit that won the last
+         trick to <b>kindle</b> it for <b>+2</b>. Bank a pair of one suit to
+         mend <b>5 glow</b>. First lantern to go dark loses.</p>
+    </div>
+    <div class="title-actions">
+      <button id="start-calm" class="big-btn">Light the lanterns · Calm Keeper</button>
+      <button id="start-storm" class="big-btn storm">Storm Keeper · she rarely errs</button>
+    </div>
+    <p class="hint">Mouse or keys 1–5 to pick a card · Enter to play · B to bank a pair · M for sound</p>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="hud">
+      <div class="fighter keeper-side">
+        <div class="fighter-name">THE KEEPER <span id="keeper-mood" class="mood"></span></div>
+        <div class="glow-bar"><div id="keeper-glow-fill"></div></div>
+        <div class="glow-num"><span id="keeper-glow">24</span> glow</div>
+      </div>
+      <div id="lanterns" aria-label="lanterns lit"></div>
+      <div class="fighter player-side">
+        <div class="fighter-name">YOU</div>
+        <div class="glow-bar"><div id="player-glow-fill"></div></div>
+        <div class="glow-num"><span id="player-glow">24</span> glow · <span id="oil">3</span> oil</div>
+      </div>
+    </header>
+
+    <div id="keeper-hand" class="hand-row" aria-label="keeper hand"></div>
+
+    <div id="felt">
+      <div id="trick-zone">
+        <div class="slot" id="keeper-slot"><span class="slot-label">Keeper</span></div>
+        <div id="versus">vs</div>
+        <div class="slot" id="player-slot"><span class="slot-label">You</span></div>
+      </div>
+      <div id="message" role="status"></div>
+      <div id="pot"></div>
+    </div>
+
+    <div id="player-hand" class="hand-row" aria-label="your hand"></div>
+
+    <footer id="controls">
+      <button id="play-btn" class="ctl-btn" disabled>Play card ⏎</button>
+      <button id="bank-btn" class="ctl-btn">Bank a pair (B)</button>
+      <button id="sound-btn" class="ctl-btn">Sound on (M)</button>
+      <span id="deck-count"></span>
+    </footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div id="end-lanterns" aria-hidden="true"></div>
+    <h1 id="end-title">DAWN</h1>
+    <p id="end-text"></p>
+    <p id="end-stats"></p>
+    <button id="again-btn" class="big-btn">Light them again</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
